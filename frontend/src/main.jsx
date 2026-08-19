@@ -75,6 +75,18 @@ function emptyRecord(sourceId = "") {
   };
 }
 
+function formatSummary(summary) {
+  if (!summary?.trim().startsWith("{")) return summary;
+  try {
+    const parsed = JSON.parse(summary);
+    return Object.entries(parsed)
+      .map(([key, value]) => `${key.replaceAll("_", " ")}: ${value}`)
+      .join("; ");
+  } catch {
+    return summary;
+  }
+}
+
 function App() {
   const [sources, setSources] = useState([]);
   const [records, setRecords] = useState([]);
@@ -362,7 +374,7 @@ function App() {
                 <div>
                   <span className={`badge ${record.risk_level}`}>{record.risk_level}</span>
                   <strong>{record.title}</strong>
-                  <p>{record.summary}</p>
+                  <p>{formatSummary(record.summary)}</p>
                   <small>{record.source?.name} · {new Date(record.collected_at).toLocaleString()}</small>
                 </div>
                 <div className="row-actions">

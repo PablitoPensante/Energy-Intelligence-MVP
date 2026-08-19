@@ -33,6 +33,24 @@ def compact_text(value: str, limit: int = 700) -> str:
     return cleaned[:limit]
 
 
+def humanize_key(value: str) -> str:
+    return value.replace("_", " ")
+
+
+def summarize_json_value(value: Any) -> str:
+    if isinstance(value, dict):
+        parts = []
+        for key, item in value.items():
+            if isinstance(item, (dict, list)):
+                item = json.dumps(item, ensure_ascii=False)
+            parts.append(f"{humanize_key(str(key))}: {item}")
+        return compact_text("; ".join(parts), 700)
+    if isinstance(value, list):
+        preview = value[:5]
+        return compact_text("; ".join(str(item) for item in preview), 700)
+    return compact_text(str(value), 700)
+
+
 def get_json_path(data: Any, path: str) -> Any:
     current = data
     for part in path.split("."):
@@ -68,10 +86,7 @@ def scrape_json_source(source: Source, response: requests.Response) -> dict[str,
     except Exception as exc:
         raise ScrapeError(f"No se pudo extraer JSON con la ruta '{source.selector}': {exc}") from exc
 
-    if isinstance(selected, (dict, list)):
-        summary = compact_text(json.dumps(selected, ensure_ascii=False), 700)
-    else:
-        summary = compact_text(str(selected), 700)
+    summary = summarize_json_value(selected)
 
     return {
         "title": f"{source.name}: dato actualizado",
