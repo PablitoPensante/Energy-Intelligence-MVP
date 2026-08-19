@@ -105,3 +105,7 @@ git branch -M main
 git remote add origin https://github.com/<usuario>/<repositorio>.git
 git push -u origin main
 ```
+
+## Evidencia de iteracion
+
+El historial del repositorio separa el avance en entregas pequeñas: base del MVP, mejoras del scraping, documentacion de versiones y ejemplos de verificacion manual de la API. Ver `CHANGELOG.md` y `docs/api-examples.http`.
