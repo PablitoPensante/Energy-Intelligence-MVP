@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:8000
+
+### Health check
+GET {{baseUrl}}/health
+
+### Listar fuentes
+GET {{baseUrl}}/sources
+
+### Crear fuente HTML
+POST {{baseUrl}}/sources
+Content-Type: application/json
+
+{
+  "name": "Fuente de prueba regulatoria",
+  "category": "regulacion",
+  "url": "https://www.creg.gov.co/",
+  "strategy": "html",
+  "selector": "h1, h2, h3",
+  "refresh_minutes": 360,
+  "active": true
+}
+
+### Ejecutar scraping para Open-Meteo
+POST {{baseUrl}}/scrape/1
+
+### Ejecutar scraping masivo
+POST {{baseUrl}}/scrape
+
+### Listar registros filtrados por clima
+GET {{baseUrl}}/records?category=clima
+
+### Resumen del dashboard
+GET {{baseUrl}}/dashboard/summary
